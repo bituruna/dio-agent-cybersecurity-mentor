@@ -50,7 +50,7 @@ O restante (outras skills, `docs/`, `CLAUDE.md`) é do repositório base, sem al
 1. **Instale o Hermes** seguindo a documentação oficial: https://hermes-agent.nousresearch.com/docs
 2. **Baixe este repositório:**
    ```bash
-   git clone https://github.com/<seu-usuario>/dio-agent-cybersecurity-mentor.git
+   git clone https://github.com/bituruna/dio-agent-cybersecurity-mentor.git
    cd dio-agent-cybersecurity-mentor
    ```
 3. **Abra o terminal na pasta do projeto** (a que tem o `AGENTS.md`) e rode:

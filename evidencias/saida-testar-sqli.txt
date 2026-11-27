@@ -1,0 +1,21 @@
+
+=== app.py (vulnerável) ===
+[debug] SQL executado: SELECT id, usuario FROM usuarios WHERE usuario = 'admin' AND senha = 'S3nh@Lab!'
+[OK   ] login legítimo                   -> login ACEITO
+[debug] SQL executado: SELECT id, usuario FROM usuarios WHERE usuario = 'admin' AND senha = 'errada'
+[OK   ] senha errada                     -> login negado
+[debug] SQL executado: SELECT id, usuario FROM usuarios WHERE usuario = 'admin' --' AND senha = 'qualquer coisa'
+[FALHA] SQL Injection (admin' --)        -> login ACEITO
+[debug] SQL executado: SELECT id, usuario FROM usuarios WHERE usuario = 'x' AND senha = '' OR '1'='1'
+[FALHA] SQL Injection (' OR '1'='1)      -> login ACEITO
+
+=== app_corrigido.py (parametrizado) ===
+[OK   ] login legítimo                   -> login ACEITO
+[OK   ] senha errada                     -> login negado
+[OK   ] SQL Injection (admin' --)        -> login negado
+[OK   ] SQL Injection (' OR '1'='1)      -> login negado
+
+Resumo:
+  app.py           -> 2 caso(s) com comportamento inseguro
+  app_corrigido.py -> 0 caso(s) com comportamento inseguro
+  SQL Injection mitigado na versão corrigida.
